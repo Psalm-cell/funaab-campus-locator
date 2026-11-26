@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8faf7" />
+    <meta name="description" content="Search campus buildings and find their locations at FUNAAB." />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>FUNAAB Campus Locator</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="FUNAAB Campus Locator home">
+          <span class="brand-mark" aria-hidden="true">F</span>
+          <span class="brand-copy"><strong>FUNAAB</strong><small>Campus locator</small></span>
+        </a>
+        <div class="topbar-right">
+          <span class="offline-status"><span class="status-dot"></span><span id="connection-label">READY FOR OFFLINE</span></span>
+          <button class="install-button" id="install-button" type="button" hidden>Install app</button>
+        </div>
+      </header>
+
+      <main class="main-layout">
+        <aside class="side-panel" aria-label="Campus location search">
+          <div class="panel-intro">
+            <p class="eyebrow">FIND YOUR WAY</p>
+            <h1>Where are you<br />headed?</h1>
+            <p class="intro-copy">Search a building to see where it sits on campus.</p>
+          </div>
+
+          <label class="search-box" for="location-search">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.7"></circle><path d="m16 16 4.4 4.4"></path></svg>
+            <input id="location-search" type="search" placeholder="Search halls, labs, buildings…" autocomplete="off" />
+            <kbd>/</kbd>
+          </label>
+
+          <div class="filter-row" id="filters" aria-label="Filter locations">
+            <button class="filter-chip active" type="button" data-filter="all" aria-pressed="true">All <span id="all-count">0</span></button>
+            <button class="filter-chip" type="button" data-filter="lecture" aria-pressed="false">Lecture halls</button>
+            <button class="filter-chip" type="button" data-filter="laboratory" aria-pressed="false">Labs</button>
+            <button class="filter-chip" type="button" data-filter="library" aria-pressed="false">Libraries</button>
+            <button class="filter-chip" type="button" data-filter="building" aria-pressed="false">Other</button>
+          </div>
+
+          <section class="results-section" aria-labelledby="results-title">
+            <div class="section-heading">
+              <h2 id="results-title">Campus locations</h2>
+              <span class="result-count" id="result-count">0 places</span>
+            </div>
+            <div class="result-list" id="result-list" role="list"></div>
+            <div class="empty-state" id="empty-state" hidden>
+              <span class="empty-icon" aria-hidden="true">⌕</span>
+              <strong>No locations found</strong>
+              <span>Try a shorter name or another search.</span>
+            </div>
+          </section>
+
+          <div class="sidebar-footnote">
+            <span class="footnote-icon" aria-hidden="true">i</span>
+            <p>Location pins use campus coordinates. Walking directions are coming in a later increment.</p>
+          </div>
+        </aside>
+
+        <section class="map-panel" aria-label="Campus coordinate map">
+          <div class="map-toolbar">
+            <div>
+              <p class="eyebrow">FUNAAB • ABEOKUTA</p>
+              <h2>Campus map</h2>
+              <p class="map-subtitle">Building positions from GPS coordinates · walking routes in Increment 2</p>
+            </div>
+            <div class="map-meta"><span class="map-meta-icon">⌖</span><span id="map-count">34 mapped places</span></div>
+          </div>
+
+          <div class="map-frame">
+            <div class="map-pan-viewport" role="region" aria-label="Scrollable campus coordinate map" tabindex="0">
+              <div class="map-canvas">
+                <div class="map-grid" aria-hidden="true"></div>
+                <div class="map-label map-label-north" aria-hidden="true"><span>N</span><i></i></div>
+                <svg class="coordinate-map" id="coordinate-map" viewBox="0 0 1000 700" role="img" aria-labelledby="map-title map-description">
+                  <title id="map-title">FUNAAB campus location map</title>
+                  <desc id="map-description">A coordinate plot of campus buildings. Select a marker to highlight a location. Walking paths are not included yet.</desc>
+                  <g id="map-markers"></g>
+                </svg>
+              </div>
+            </div>
+            <div class="map-pan-hint" aria-hidden="true">SWIPE MAP TO EXPLORE</div>
+            <div class="map-legend" aria-label="Map legend">
+              <span><i class="legend-dot lecture"></i>Lecture halls</span>
+              <span><i class="legend-dot laboratory"></i>Laboratories</span>
+              <span><i class="legend-dot library"></i>Library</span>
+              <span><i class="legend-dot building"></i>Other buildings</span>
+            </div>
+            <div class="map-caption-note">COORDINATE VIEW · ROADS NOT MAPPED YET</div>
+          </div>
+
+          <article class="selected-card" id="selected-card" aria-live="polite">
+            <div class="selected-icon" id="selected-icon">⌖</div>
+            <div class="selected-copy">
+              <p class="eyebrow" id="selected-category">SELECT A LOCATION</p>
+              <h3 id="selected-name">Choose a place to see its details</h3>
+              <p id="selected-address">Select a pin on the map or a result from the list.</p>
+            </div>
+            <button class="clear-selection" id="clear-selection" type="button" aria-label="Clear selected location" hidden>×</button>
+          </article>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>Built for students finding their way around campus.</span>
+        <span>Increment 1 · Search + map</span>
+      </footer>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

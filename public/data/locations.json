@@ -1,0 +1,349 @@
+[
+  {
+    "id": "mp-01",
+    "name": "Mp 01",
+    "buildingName": "Oba Oyebade Lipede Multi Purose Building 1",
+    "category": "building",
+    "latitude": 7.228565007140277,
+    "longitude": 3.4352631800444864,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "mp-02",
+    "name": "MP 02",
+    "buildingName": "Oba Oyebade Lipede Multi Purose Building 2",
+    "category": "building",
+    "latitude": 7.228205274878825,
+    "longitude": 3.4346936798374585,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "mp-03",
+    "name": "MP 03",
+    "buildingName": "Oba Oyebade Lipede Multi Purose Building 3",
+    "category": "building",
+    "latitude": 7.228436880967395,
+    "longitude": 3.434761678326283,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "mp-lab",
+    "name": "MP Lab",
+    "buildingName": "Oba Oyebade Lipede Multi Purose Building Lab",
+    "category": "laboratory",
+    "latitude": 7.228700209423402,
+    "longitude": 3.434837136089373,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "coplant",
+    "name": "COPLANT",
+    "buildingName": "College of Plant Science and Crop Plantation ( COPLANT)",
+    "category": "building",
+    "latitude": 7.2322981962113815,
+    "longitude": 3.437592061422104,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "colbios",
+    "name": "COLBIOS",
+    "buildingName": "College of Bioscience (COLBIOS)",
+    "category": "building",
+    "latitude": 7.229130744822196,
+    "longitude": 3.436522251589905,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "colanim",
+    "name": "COLANIM",
+    "buildingName": "College of Animal Science and Livestick Production  (COLANIM)",
+    "category": "building",
+    "latitude": 7.23231780194597,
+    "longitude": 3.436586320237779,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "jao-3",
+    "name": "JAO 3",
+    "buildingName": "Julius Amioba Okojire Lecture Theatre 3 (JAO)",
+    "category": "lecture",
+    "latitude": 7.233280373626312,
+    "longitude": 3.437050733711227,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "jao-2",
+    "name": "JAO 2",
+    "buildingName": "Julius Amioba Okojire Lecture Theatre 2 (JAO)",
+    "category": "lecture",
+    "latitude": 7.233463756158046,
+    "longitude": 3.43682470191637,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "jao-1",
+    "name": "JAO 1",
+    "buildingName": "Julius Amioba Okojire Lecture Theatre 1 (JAO)",
+    "category": "lecture",
+    "latitude": 7.2331487400135,
+    "longitude": 3.4367934681555274,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "anenih-1",
+    "name": "Anenih 1",
+    "buildingName": "Chief Anenih Multipurose Building 1",
+    "category": "building",
+    "latitude": 7.22732246709998,
+    "longitude": 3.437432423055754,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "anenih-2",
+    "name": "Anenih 2",
+    "buildingName": "Chief Anenih Multipurose Building 2",
+    "category": "building",
+    "latitude": 7.227542076667649,
+    "longitude": 3.4375537208190923,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "colerm",
+    "name": "COLERM",
+    "buildingName": "College of Enviromental Resources Management (COLERM)",
+    "category": "building",
+    "latitude": 7.231967432016371,
+    "longitude": 3.4350808759132363,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "colerm-phase-ii",
+    "name": "COLERM PHASE II",
+    "buildingName": "College of Enviromental Resources Management (COLERM)",
+    "category": "building",
+    "latitude": 7.225900291866467,
+    "longitude": 3.4352309136789803,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "coleng-aud",
+    "name": "COLENG AUD",
+    "buildingName": "Coleng Auditorium",
+    "category": "lecture",
+    "latitude": 7.230334834139096,
+    "longitude": 3.4342906571527076,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "coleng",
+    "name": "COLENG",
+    "buildingName": "Chief Dr. Olusegun Obasanjo College of Engineering",
+    "category": "building",
+    "latitude": 7.230243992752858,
+    "longitude": 3.4348242864512866,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "colvet",
+    "name": "COLVET",
+    "buildingName": "College of Veterinary Medicine   (COLVET)",
+    "category": "building",
+    "latitude": 7.234132313458916,
+    "longitude": 3.4386612632604296,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "colamrud",
+    "name": "COLAMRUD",
+    "buildingName": "College of Agricultural Management and Rural Development",
+    "category": "building",
+    "latitude": 7.2310887029100375,
+    "longitude": 3.4349847208364346,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "colfhec",
+    "name": "COLFHEC",
+    "buildingName": "College of Food Science",
+    "category": "building",
+    "latitude": 7.226906451383533,
+    "longitude": 3.435319661684411,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "colend",
+    "name": "COLEND",
+    "buildingName": "College of Entrepreneurship Development Studies",
+    "category": "building",
+    "latitude": 7.234657588993321,
+    "longitude": 3.447489208853972,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "500-seater",
+    "name": "500 SEATER",
+    "buildingName": "500 Computer Laboratory",
+    "category": "laboratory",
+    "latitude": 7.225762085727456,
+    "longitude": 3.4339238151814624,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "cent-aud",
+    "name": "CENT AUD",
+    "buildingName": "Centre for Entreprnuership Studies",
+    "category": "lecture",
+    "latitude": 7.227586549953176,
+    "longitude": 3.4344396704297395,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "1k-cap",
+    "name": "1K CAP",
+    "buildingName": "Professor Oyewole 1000 Capacity Lecture Theatre",
+    "category": "lecture",
+    "latitude": 7.2257211896004305,
+    "longitude": 3.4369141131132723,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "tetfund-lab",
+    "name": "TETFUND LAB",
+    "buildingName": "Central Laboratory TETFUND LAB",
+    "category": "laboratory",
+    "latitude": 7.225117892979365,
+    "longitude": 3.4358376606964343,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "agric-lab",
+    "name": "AGRIC LAB",
+    "buildingName": "AGRIC LABORATORY",
+    "category": "laboratory",
+    "latitude": 7.234137391521477,
+    "longitude": 3.4361160524439707,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "pisad-aud",
+    "name": "PISAD AUD",
+    "buildingName": "Professor Isreal Adu Building",
+    "category": "lecture",
+    "latitude": 7.232170218644281,
+    "longitude": 3.4355282069993396,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "acad",
+    "name": "ACAD",
+    "buildingName": "Professor Saloko Academic Building",
+    "category": "building",
+    "latitude": 7.230443396641851,
+    "longitude": 3.4406837632114096,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "elbog",
+    "name": "ELBOG",
+    "buildingName": "ELIAS BOGORO LECTURE HALL",
+    "category": "lecture",
+    "latitude": 7.232724916374879,
+    "longitude": 3.44709953000591,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "mahmood",
+    "name": "MAHMOOD",
+    "buildingName": "Mahmood Yakub Lecture Hall",
+    "category": "lecture",
+    "latitude": 7.226338296357107,
+    "longitude": 3.434548836867457,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "aud-i",
+    "name": "AUD I",
+    "buildingName": "AUDITORUIM I",
+    "category": "lecture",
+    "latitude": 7.231283185378063,
+    "longitude": 3.433723646263739,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "aud-ii",
+    "name": "AUD II",
+    "buildingName": "AUDITORUIM II",
+    "category": "lecture",
+    "latitude": 7.233460462271919,
+    "longitude": 3.438921105351033,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "aud-iii",
+    "name": "AUD III",
+    "buildingName": "AUDITORIUM III",
+    "category": "lecture",
+    "latitude": 7.227223358159573,
+    "longitude": 3.4330202453187066,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "nimbe-adedipe-library",
+    "name": "Nimbe Adedipe Library",
+    "buildingName": "Nimbe Adedipe Library",
+    "category": "library",
+    "latitude": 7.2308047,
+    "longitude": 3.4365535,
+    "aliases": [
+      "main library",
+      "university library",
+      "library"
+    ],
+    "coordinateSource": "FUNAAB official map link"
+  },
+  {
+    "id": "wole-soyinka-library",
+    "name": "Prof. Wole Soyinka Library",
+    "buildingName": "Prof. Wole Soyinka Library",
+    "category": "library",
+    "latitude": 7.2348125,
+    "longitude": 3.4459375,
+    "aliases": [
+      "wole soyinka",
+      "library"
+    ],
+    "coordinateSource": "Google Maps place pin"
+  }
+]

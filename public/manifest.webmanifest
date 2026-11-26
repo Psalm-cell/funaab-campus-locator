@@ -1,0 +1,18 @@
+{
+  "name": "FUNAAB Campus Locator",
+  "short_name": "FUNAAB Map",
+  "description": "Search campus buildings and find their locations at FUNAAB.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8faf7",
+  "theme_color": "#f8faf7",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
