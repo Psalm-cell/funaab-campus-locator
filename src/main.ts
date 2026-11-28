@@ -9,6 +9,7 @@ interface CampusLocation {
   longitude: number;
   aliases: string[];
   coordinateSource: string;
+  photo?: string;
 }
 
 interface InstallPromptEvent extends Event {
@@ -33,6 +34,11 @@ const selectedCategory = document.querySelector<HTMLParagraphElement>("#selected
 const selectedName = document.querySelector<HTMLHeadingElement>("#selected-name")!;
 const selectedAddress = document.querySelector<HTMLParagraphElement>("#selected-address")!;
 const selectedIcon = document.querySelector<HTMLDivElement>("#selected-icon")!;
+const selectedPhoto = document.querySelector<HTMLDivElement>("#selected-photo")!;
+const selectedPhotoImage = document.querySelector<HTMLImageElement>("#selected-photo-image")!;
+const selectedBuildingName = document.querySelector<HTMLParagraphElement>("#selected-building-name")!;
+const selectedCoordinates = document.querySelector<HTMLParagraphElement>("#selected-coordinates")!;
+const selectedPhotoStatus = document.querySelector<HTMLSpanElement>("#selected-photo-status")!;
 const clearSelection = document.querySelector<HTMLButtonElement>("#clear-selection")!;
 const connectionLabel = document.querySelector<HTMLSpanElement>("#connection-label")!;
 const installButton = document.querySelector<HTMLButtonElement>("#install-button")!;
@@ -162,14 +168,28 @@ function selectLocation(id: string | null): void {
   if (selected) {
     selectedCategory.textContent = labels[selected.category].toLocaleUpperCase();
     selectedName.textContent = selected.name;
-    selectedAddress.textContent = `${selected.latitude.toFixed(5)}° N, ${selected.longitude.toFixed(5)}° E · ${selected.coordinateSource}`;
+    selectedBuildingName.textContent = selected.buildingName;
+    selectedCoordinates.textContent = `${selected.latitude.toFixed(5)}° N, ${selected.longitude.toFixed(5)}° E`;
+    selectedAddress.textContent = `Coordinate source: ${selected.coordinateSource}`;
+    selectedPhotoImage.hidden = true;
+    selectedPhotoImage.alt = `${selected.name} building`;
+    selectedPhoto.classList.remove("has-photo");
+    selectedPhotoStatus.textContent = "PHOTO COMING SOON";
+    selectedPhotoStatus.hidden = false;
+    selectedPhotoImage.src = selected.photo ?? `./images/${selected.id}.jpg`;
     selectedIcon.textContent = iconFor(selected.category);
     selectedIcon.className = `selected-icon ${selected.category}`;
     clearSelection.hidden = false;
   } else {
     selectedCategory.textContent = "SELECT A LOCATION";
     selectedName.textContent = "Choose a place to see its details";
+    selectedBuildingName.textContent = "Select a pin on the map or a result from the list.";
+    selectedCoordinates.textContent = "";
     selectedAddress.textContent = "Select a pin on the map or a result from the list.";
+    selectedPhotoImage.hidden = true;
+    selectedPhotoImage.removeAttribute("src");
+    selectedPhoto.classList.remove("has-photo");
+    selectedPhotoStatus.hidden = false;
     selectedIcon.textContent = "⌖";
     selectedIcon.className = "selected-icon";
     clearSelection.hidden = true;
@@ -196,6 +216,19 @@ document.querySelector<HTMLDivElement>("#filters")!.addEventListener("click", (e
 });
 
 clearSelection.addEventListener("click", () => selectLocation(null));
+
+selectedPhotoImage.addEventListener("load", () => {
+  selectedPhotoImage.hidden = false;
+  selectedPhoto.classList.add("has-photo");
+  selectedPhotoStatus.hidden = true;
+});
+
+selectedPhotoImage.addEventListener("error", () => {
+  selectedPhotoImage.hidden = true;
+  selectedPhoto.classList.remove("has-photo");
+  selectedPhotoStatus.textContent = "PHOTO COMING SOON";
+  selectedPhotoStatus.hidden = false;
+});
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "/" && document.activeElement !== searchInput) {

@@ -1,4 +1,4 @@
-const CACHE_NAME = "funaab-campus-locator-v4";
+const CACHE_NAME = "funaab-campus-locator-v5";
 const CORE_FILES = [
   "./",
   "./index.html",

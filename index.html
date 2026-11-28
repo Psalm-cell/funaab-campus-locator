@@ -68,7 +68,7 @@
             <div>
               <p class="eyebrow">FUNAAB • ABEOKUTA</p>
               <h2>Campus map</h2>
-              <p class="map-subtitle">Building positions from GPS coordinates · walking routes in Increment 2</p>
+              <p class="map-subtitle">Building positions from GPS coordinates · walking routes coming in Increment 3</p>
             </div>
             <div class="map-meta"><span class="map-meta-icon">⌖</span><span id="map-count">34 mapped places</span></div>
           </div>
@@ -96,10 +96,16 @@
           </div>
 
           <article class="selected-card" id="selected-card" aria-live="polite">
-            <div class="selected-icon" id="selected-icon">⌖</div>
+            <div class="selected-photo" id="selected-photo" aria-label="Building photo">
+              <img id="selected-photo-image" alt="" hidden />
+              <span class="photo-placeholder" aria-hidden="true">▧</span>
+              <span class="photo-status" id="selected-photo-status">BUILDING PHOTO</span>
+            </div>
             <div class="selected-copy">
               <p class="eyebrow" id="selected-category">SELECT A LOCATION</p>
               <h3 id="selected-name">Choose a place to see its details</h3>
+              <p class="selected-building-name" id="selected-building-name">Select a pin on the map or a result from the list.</p>
+              <p class="selected-coordinates" id="selected-coordinates"></p>
               <p id="selected-address">Select a pin on the map or a result from the list.</p>
             </div>
             <button class="clear-selection" id="clear-selection" type="button" aria-label="Clear selected location" hidden>×</button>
@@ -109,7 +115,7 @@
 
       <footer class="app-footer">
         <span>Built for students finding their way around campus.</span>
-        <span>Increment 1 · Search + map</span>
+        <span>Increment 2 · Building details</span>
       </footer>
     </div>
     <script type="module" src="./src/main.ts"></script>

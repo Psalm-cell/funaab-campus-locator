@@ -114,12 +114,21 @@ h1 { margin-bottom: 11px; font: 800 27px/1.2 Manrope,"Segoe UI",sans-serif; lett
 .legend-dot.laboratory { background: var(--lab); }
 .legend-dot.library { background: var(--library); }
 .map-caption-note { position: absolute; z-index: 2; right: 14px; bottom: 16px; padding: 6px 8px; border: 1px solid #e1e9e0; border-radius: 6px; background: #ffffffed; color: #77867a; font-size: 7px; font-weight: 700; letter-spacing: .08em; }
-.selected-card { min-height: 82px; margin-top: 16px; padding: 14px 16px; display: flex; align-items: center; gap: 13px; border: 1px solid #e8ede8; border-radius: 12px; background: #fcfdfb; }
+.selected-card { min-height: 122px; margin-top: 16px; padding: 12px; display: flex; align-items: center; gap: 14px; border: 1px solid #e8ede8; border-radius: 12px; background: #fcfdfb; }
+.selected-photo { position: relative; width: 138px; min-width: 138px; height: 96px; display: grid; place-items: center; overflow: hidden; border: 1px solid #e5ebe5; border-radius: 9px; background: linear-gradient(145deg,#eef4ed,#e3ece3); color: #8ca391; }
+.selected-photo.has-photo { border: 0; background: #eef3ed; }
+.selected-photo img { width: 100%; height: 100%; object-fit: cover; }
+.selected-photo img[hidden] { display: none; }
+.photo-placeholder { font-size: 26px; }
+.photo-status { position: absolute; bottom: 7px; padding: 4px 6px; border-radius: 5px; background: #ffffffdf; color: #718073; font-size: 7px; font-weight: 800; letter-spacing: .08em; }
 .selected-icon { width: 40px; height: 40px; flex: 0 0 40px; display: grid; place-items: center; border-radius: 12px; background: #eaf3eb; color: var(--green); font-size: 18px; }
 .selected-copy { min-width: 0; flex: 1; }
 .selected-copy .eyebrow { margin-bottom: 4px; font-size: 8px; }
 .selected-copy h3 { margin: 0 0 3px; overflow: hidden; font: 700 13px Manrope,sans-serif; text-overflow: ellipsis; white-space: nowrap; }
-.selected-copy p:last-child { margin: 0; overflow: hidden; color: #87938a; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.selected-copy p { margin: 0; }
+.selected-copy .selected-building-name { display: -webkit-box; overflow: hidden; color: #58685d; font-size: 10px; line-height: 1.4; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.selected-copy .selected-coordinates { margin-top: 5px; color: #758378; font-size: 9px; }
+.selected-copy p:last-child { margin-top: 4px; overflow: hidden; color: #9aa39b; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
 .clear-selection { width: 29px; height: 29px; border: 0; border-radius: 8px; background: #f0f3f0; color: #78867b; font-size: 19px; line-height: 1; }
 .app-footer { min-height: 46px; display: flex; align-items: center; justify-content: space-between; padding: 0 45px; color: #929c94; font-size: 9px; }
 
@@ -138,7 +147,7 @@ h1 { margin-bottom: 11px; font: 800 27px/1.2 Manrope,"Segoe UI",sans-serif; lett
   .filter-row::-webkit-scrollbar { display: none; }
   .result-list { max-height: 300px; }
   .sidebar-footnote { margin-top: 4px; }
-  .map-panel { min-height: 560px; padding: 16px; }
+  .map-panel { min-height: 600px; padding: 16px; }
   .map-frame { min-height: 430px; }
   .map-pan-viewport { overflow: auto; overscroll-behavior: contain; scrollbar-color: #b9cbbc #e8efe7; scrollbar-width: thin; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; }
   .map-canvas { position: relative; inset: auto; width: 760px; min-width: 760px; height: 520px; }
@@ -146,5 +155,9 @@ h1 { margin-bottom: 11px; font: 800 27px/1.2 Manrope,"Segoe UI",sans-serif; lett
   .map-legend { left: 10px; bottom: 10px; padding: 9px; gap: 8px 10px; }
   .map-legend span { font-size: 8px; }
   .map-caption-note { right: 10px; bottom: 16px; font-size: 6px; }
+  .selected-card { align-items: flex-start; }
+  .selected-photo { width: 92px; min-width: 92px; height: 88px; }
+  .selected-copy h3 { white-space: normal; }
+  .selected-copy .selected-building-name { -webkit-line-clamp: 3; }
   .app-footer { padding: 10px 16px 18px; align-items: flex-start; gap: 8px; font-size: 8px; }
 }
