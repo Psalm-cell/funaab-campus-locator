@@ -9,8 +9,8 @@
   "theme_color": "#f8faf7",
   "icons": [
     {
-      "src": "./funaab-logo.png",
-      "sizes": "437x330",
+      "src": "./images/FUNAAB%20logo.png",
+      "sizes": "300x222",
       "type": "image/png",
       "purpose": "any maskable"
     }
