@@ -1,9 +1,9 @@
-const CACHE_NAME = "funaab-campus-locator-v10";
+const CACHE_NAME = "funaab-campus-locator-v11";
 const CORE_FILES = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./images/FUNAAB%20logo.png",
+  "./images/FUNAAB.jpg",
   "./images/images.png",
   "./images/funaab-app-icon-192.png",
   "./images/funaab-app-icon-512.png",
