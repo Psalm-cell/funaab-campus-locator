@@ -285,6 +285,9 @@ async function startApp(): Promise<void> {
 
   if (import.meta.env.PROD && "serviceWorker" in navigator) {
     try {
+      if (navigator.serviceWorker.controller) {
+        navigator.serviceWorker.addEventListener("controllerchange", () => window.location.reload(), { once: true });
+      }
       await navigator.serviceWorker.register("./sw.js", { scope: "./" });
     } catch {
       connectionLabel.textContent = "OFFLINE SETUP NEEDED";

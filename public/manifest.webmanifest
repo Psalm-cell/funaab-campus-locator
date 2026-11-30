@@ -9,10 +9,16 @@
   "theme_color": "#f8faf7",
   "icons": [
     {
-      "src": "./images/FUNAAB%20logo.png",
-      "sizes": "300x222",
+      "src": "./images/funaab-app-icon-192.png",
+      "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./images/funaab-app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
