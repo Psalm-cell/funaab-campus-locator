@@ -42,7 +42,7 @@
   {
     "id": "coplant",
     "name": "COPLANT",
-    "buildingName": "College of Plant Science and Crop Plantation ( COPLANT)",
+    "buildingName": "College of Plant Science and Crop Plantation",
     "category": "building",
     "latitude": 7.2322981962113815,
     "longitude": 3.437592061422104,
@@ -52,7 +52,7 @@
   {
     "id": "colbios",
     "name": "COLBIOS",
-    "buildingName": "College of Bioscience (COLBIOS)",
+    "buildingName": "College of Biosciences",
     "category": "building",
     "latitude": 7.229130744822196,
     "longitude": 3.436522251589905,
@@ -62,7 +62,7 @@
   {
     "id": "colanim",
     "name": "COLANIM",
-    "buildingName": "College of Animal Science and Livestick Production  (COLANIM)",
+    "buildingName": "College of Animal Science and Livestick Production",
     "category": "building",
     "latitude": 7.23231780194597,
     "longitude": 3.436586320237779,
@@ -72,7 +72,7 @@
   {
     "id": "jao-3",
     "name": "JAO 3",
-    "buildingName": "Julius Amioba Okojire Lecture Theatre 3 (JAO)",
+    "buildingName": "Julius Amioba Okojire Lecture Theatre 3",
     "category": "lecture",
     "latitude": 7.233280373626312,
     "longitude": 3.437050733711227,
@@ -82,7 +82,7 @@
   {
     "id": "jao-2",
     "name": "JAO 2",
-    "buildingName": "Julius Amioba Okojire Lecture Theatre 2 (JAO)",
+    "buildingName": "Julius Amioba Okojire Lecture Theatre 2",
     "category": "lecture",
     "latitude": 7.233463756158046,
     "longitude": 3.43682470191637,
@@ -92,7 +92,7 @@
   {
     "id": "jao-1",
     "name": "JAO 1",
-    "buildingName": "Julius Amioba Okojire Lecture Theatre 1 (JAO)",
+    "buildingName": "Julius Amioba Okojire Lecture Theatre 1",
     "category": "lecture",
     "latitude": 7.2331487400135,
     "longitude": 3.4367934681555274,
@@ -122,7 +122,7 @@
   {
     "id": "colerm",
     "name": "COLERM",
-    "buildingName": "College of Enviromental Resources Management (COLERM)",
+    "buildingName": "College of Enviromental Resources Management",
     "category": "building",
     "latitude": 7.231967432016371,
     "longitude": 3.4350808759132363,
@@ -132,7 +132,7 @@
   {
     "id": "colerm-phase-ii",
     "name": "COLERM PHASE II",
-    "buildingName": "College of Enviromental Resources Management (COLERM)",
+    "buildingName": "College of Enviromental Resources Management II",
     "category": "building",
     "latitude": 7.225900291866467,
     "longitude": 3.4352309136789803,
@@ -162,7 +162,7 @@
   {
     "id": "colvet",
     "name": "COLVET",
-    "buildingName": "College of Veterinary Medicine   (COLVET)",
+    "buildingName": "College of Veterinary Medicine",
     "category": "building",
     "latitude": 7.234132313458916,
     "longitude": 3.4386612632604296,
@@ -316,6 +316,36 @@
     "category": "lecture",
     "latitude": 7.227223358159573,
     "longitude": 3.4330202453187066,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "250-seater",
+    "name": "250 SEATER",
+    "buildingName": "250 Computer Laboratory",
+    "category": "laboratory",
+    "latitude": 7.2246074601088175,
+    "longitude": 3.4348795959929754,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "old-colphys",
+    "name": "Old COLPHYS",
+    "buildingName": "College of Physical Science  (Old)",
+    "category": "building",
+    "latitude": 7.2284989977281695,
+    "longitude": 3.436169176682055,
+    "aliases": [],
+    "coordinateSource": "Building Coordinates updated.xlsx"
+  },
+  {
+    "id": "new-colphys",
+    "name": "New COLPHYS",
+    "buildingName": "College of Physical Sciences",
+    "category": "building",
+    "latitude": 7.224346526377276,
+    "longitude": 3.434476154779447,
     "aliases": [],
     "coordinateSource": "Building Coordinates updated.xlsx"
   },
