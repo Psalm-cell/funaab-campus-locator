@@ -45,6 +45,32 @@
             <button class="filter-chip" type="button" data-filter="building" aria-pressed="false">Other</button>
           </div>
 
+          <section class="directions-tool" aria-labelledby="directions-title">
+            <div class="directions-heading">
+              <div>
+                <p class="eyebrow">INCREMENT 3</p>
+                <h2 id="directions-title">Walking directions</h2>
+              </div>
+              <span class="directions-icon" aria-hidden="true">↗</span>
+            </div>
+            <label class="route-field" for="route-origin">
+              <span>From</span>
+              <select id="route-origin" aria-label="Starting point">
+                <option value="current">My current location</option>
+              </select>
+            </label>
+            <label class="route-field" for="route-destination">
+              <span>To</span>
+              <select id="route-destination" aria-label="Destination">
+                <option value="">Choose a destination</option>
+              </select>
+            </label>
+            <a class="route-link" id="route-link" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">
+              Open walking route <span aria-hidden="true">↗</span>
+            </a>
+            <p class="route-status" id="route-status" aria-live="polite">Choose a destination or select a building from the list.</p>
+          </section>
+
           <section class="results-section" aria-labelledby="results-title">
             <div class="section-heading">
               <h2 id="results-title">Campus locations</h2>
@@ -60,7 +86,7 @@
 
           <div class="sidebar-footnote">
             <span class="footnote-icon" aria-hidden="true">i</span>
-            <p>Location pins use campus coordinates. Walking directions are coming in a later increment.</p>
+            <p>Choose a starting point and destination above to open walking directions.</p>
           </div>
         </aside>
 
@@ -69,7 +95,7 @@
             <div>
               <p class="eyebrow">FUNAAB • ABEOKUTA</p>
               <h2>Campus map</h2>
-              <p class="map-subtitle">Building positions from GPS coordinates · walking routes coming in Increment 3</p>
+              <p class="map-subtitle">Building positions from GPS coordinates · use walking directions to plan a route</p>
             </div>
             <div class="map-meta"><span class="map-meta-icon">⌖</span><span id="map-count">34 mapped places</span></div>
           </div>
@@ -81,7 +107,7 @@
                 <div class="map-label map-label-north" aria-hidden="true"><span>N</span><i></i></div>
                 <svg class="coordinate-map" id="coordinate-map" viewBox="0 0 1000 700" role="img" aria-labelledby="map-title map-description">
                   <title id="map-title">FUNAAB campus location map</title>
-                  <desc id="map-description">A coordinate plot of campus buildings. Select a marker to highlight a location. Walking paths are not included yet.</desc>
+                    <desc id="map-description">A coordinate plot of campus buildings. Select a marker to highlight a location and choose it as a destination.</desc>
                   <g id="map-markers"></g>
                 </svg>
               </div>
@@ -116,9 +142,10 @@
 
       <footer class="app-footer">
         <span>Built for students finding their way around campus.</span>
-        <span>Increment 2 · Building details</span>
+        <span>Increment 3 · Walking directions</span>
       </footer>
     </div>
     <script type="module" src="./src/main.ts"></script>
   </body>
 </html>
+
