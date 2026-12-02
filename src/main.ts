@@ -51,6 +51,7 @@ const routeSummary = document.querySelector<HTMLParagraphElement>("#route-summar
 const routeSteps = document.querySelector<HTMLOListElement>("#route-steps")!;
 const roadsLayer = document.querySelector<SVGGElement>("#map-roads");
 const routeLayer = document.querySelector<SVGGElement>("#map-route")!;
+const popupLayer = document.querySelector<SVGGElement>("#map-popup-layer")!;
 const userLocationLayer = document.querySelector<SVGGElement>("#map-user-location");
 const locateButton = document.querySelector<HTMLButtonElement>("#locate-button");
 const locationStatus = document.querySelector<HTMLSpanElement>("#location-status");
@@ -64,7 +65,7 @@ interface WalkingRouteResponse {
 }
 
 interface CampusPathData {
-  paths: Array<{ name: string; type: "road" | "walkway"; points: Array<[number, number]> }>;
+  paths: Array<{ name: string; type: "road" | "walkway"; importance?: "major" | "local"; points: Array<[number, number]> }>;
 }
 
 let locations: CampusLocation[] = [];
@@ -147,11 +148,19 @@ async function renderCampusRoads(): Promise<void> {
     const data = (await response.json()) as CampusPathData;
     roadsLayer.replaceChildren();
     for (const path of data.paths) {
+      const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      group.classList.add("campus-path", path.importance ?? "local");
+      const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+      title.textContent = path.name;
+      const points = path.points.map(([x, y]) => `${x},${y}`).join(" ");
+      const halo = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+      halo.classList.add("campus-road-halo");
+      halo.setAttribute("points", points);
       const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
       line.classList.add("campus-road", path.type);
-      line.setAttribute("points", path.points.map(([x, y]) => `${x},${y}`).join(" "));
-      line.setAttribute("aria-label", path.name);
-      roadsLayer.append(line);
+      line.setAttribute("points", points);
+      group.append(title, halo, line);
+      roadsLayer.append(group);
     }
   } catch {
     roadsLayer.replaceChildren();
@@ -348,6 +357,7 @@ function renderResults(): void {
 
 function renderMarkers(): void {
   markerLayer.replaceChildren();
+  popupLayer.replaceChildren();
   if (!locations.length) return;
 
   for (const location of locations) {
@@ -386,6 +396,58 @@ function renderMarkers(): void {
     }
     markerLayer.append(marker);
   }
+
+  const selected = locations.find((location) => location.id === selectedId);
+  if (selected) renderSelectedLocationPopup(selected);
+}
+
+function renderSelectedLocationPopup(location: CampusLocation): void {
+  const mapWidth = 1125;
+  const mapHeight = 675;
+  const width = 278;
+  const height = 104;
+  const offset = 20;
+  const point = mapPoint(location.latitude, location.longitude);
+  const onLeftSide = point.x + offset + width > mapWidth - 12;
+  const x = onLeftSide ? point.x - width - offset : point.x + offset;
+  const y = Math.min(mapHeight - height - 12, Math.max(12, point.y > height + 32 ? point.y - height - offset : point.y + offset));
+  const pointerY = Math.max(18, Math.min(height - 18, point.y - y));
+  const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  group.classList.add("map-popup-card");
+  group.setAttribute("role", "status");
+  group.setAttribute("aria-live", "polite");
+  group.setAttribute("aria-label", `${location.name}. ${labels[location.category]}. ${location.buildingName}.`);
+
+  const background = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+  background.classList.add("map-popup-background");
+  background.setAttribute("x", String(x));
+  background.setAttribute("y", String(y));
+  background.setAttribute("width", String(width));
+  background.setAttribute("height", String(height));
+  background.setAttribute("rx", "14");
+
+  const pointer = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  pointer.classList.add("map-popup-pointer");
+  const edgeX = onLeftSide ? x + width : x;
+  const tipX = onLeftSide ? edgeX + 12 : edgeX - 12;
+  pointer.setAttribute("d", `M ${edgeX} ${y + pointerY - 9} L ${tipX} ${point.y} L ${edgeX} ${y + pointerY + 9} Z`);
+
+  const addText = (className: string, value: string, textX: number, textY: number): void => {
+    const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    text.classList.add(className);
+    text.setAttribute("x", String(textX));
+    text.setAttribute("y", String(textY));
+    text.textContent = value;
+    group.append(text);
+  };
+
+  group.append(background, pointer);
+  addText("map-popup-category", labels[location.category].toLocaleUpperCase(), x + 15, y + 22);
+  addText("map-popup-name", location.name, x + 15, y + 46);
+  const building = location.buildingName.length > 34 ? `${location.buildingName.slice(0, 32)}…` : location.buildingName;
+  addText("map-popup-detail", building, x + 15, y + 68);
+  addText("map-popup-coordinate", `${location.latitude.toFixed(5)}° N, ${location.longitude.toFixed(5)}° E`, x + 15, y + 89);
+  popupLayer.append(group);
 }
 
 function selectLocation(id: string | null): void {
