@@ -56,6 +56,16 @@ h1 { margin-bottom: 11px; font: 800 27px/1.2 Manrope,"Segoe UI",sans-serif; lett
 .filter-chip:hover { border-color: #b4c9b8; color: var(--green); }
 .filter-chip.active { background: #eaf3eb; border-color: #d8e8db; color: var(--green); }
 .filter-chip span { min-width: 17px; height: 17px; display: grid; place-items: center; border-radius: 10px; background: #d8e9dc; font-size: 9px; }
+.directions-tool { margin: 0 19px 12px; padding: 13px 14px 11px; display: grid; gap: 8px; border: 1px solid #e4ebe4; border-radius: 12px; background: #f8faf7; }
+.directions-heading { display: flex; align-items: center; justify-content: space-between; }
+.directions-heading .eyebrow { margin-bottom: 4px; font-size: 8px; }
+.directions-heading h2 { margin: 0; color: #26382c; font: 700 13px Manrope,sans-serif; }
+.directions-icon { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; background: #e7f1e8; color: var(--green); font-size: 16px; }
+.route-field { min-width: 0; display: grid; grid-template-columns: 34px minmax(0,1fr); align-items: center; gap: 8px; color: #6c7a70; font-size: 9px; font-weight: 700; }
+.route-field select { width: 100%; min-width: 0; height: 34px; padding: 0 9px; border: 1px solid #dfe7df; border-radius: 8px; background: #fff; color: #34463a; font-size: 10px; }
+.route-link { min-height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; background: var(--green); color: #fff; font-size: 10px; font-weight: 700; text-decoration: none; }
+.route-link[aria-disabled="true"] { background: #dfe6df; color: #859188; pointer-events: none; }
+.route-status { margin: 0; color: #818d83; font-size: 8px; line-height: 1.4; }
 .results-section { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .section-heading { padding: 19px 24px 11px; display: flex; align-items: baseline; justify-content: space-between; }
 .section-heading h2 { margin: 0; font: 700 12px Manrope,sans-serif; color: #26382c; }
@@ -161,3 +171,4 @@ h1 { margin-bottom: 11px; font: 800 27px/1.2 Manrope,"Segoe UI",sans-serif; lett
   .selected-copy .selected-building-name { -webkit-line-clamp: 3; }
   .app-footer { padding: 10px 16px 18px; align-items: flex-start; gap: 8px; font-size: 8px; }
 }
+
