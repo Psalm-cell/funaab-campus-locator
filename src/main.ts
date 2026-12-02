@@ -50,6 +50,10 @@ const routeResults = document.querySelector<HTMLDivElement>("#route-results")!;
 const routeSummary = document.querySelector<HTMLParagraphElement>("#route-summary")!;
 const routeSteps = document.querySelector<HTMLOListElement>("#route-steps")!;
 const routeLayer = document.querySelector<SVGGElement>("#map-route")!;
+const campusMapImage = document.querySelector<HTMLImageElement>("#campus-map-image");
+const userLocationLayer = document.querySelector<SVGGElement>("#map-user-location");
+const locateButton = document.querySelector<HTMLButtonElement>("#locate-button");
+const locationStatus = document.querySelector<HTMLSpanElement>("#location-status");
 
 interface WalkingRouteResponse {
   trip?: {
@@ -65,6 +69,7 @@ let activeQuery = "";
 let selectedId: string | null = null;
 let installPrompt: InstallPromptEvent | null = null;
 let routeRequest = 0;
+let currentUserLocation: { latitude: number; longitude: number; accuracy: number; timestamp: number } | null = null;
 
 function normalize(value: string): string {
   return value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().trim();
@@ -78,6 +83,68 @@ function matches(location: CampusLocation): boolean {
 
 function iconFor(category: CampusLocation["category"]): string {
   return category === "lecture" ? "▤" : category === "laboratory" ? "⌬" : category === "library" ? "▥" : "⌖";
+}
+
+function mapPoint(latitude: number, longitude: number): { x: number; y: number } {
+  return {
+    x: 845 + (longitude - 3.4459375) * 42000,
+    y: 105 + (7.2348125 - latitude) * 43000,
+  };
+}
+
+function requestCurrentLocation(): Promise<GeolocationPosition> {
+  if (!navigator.geolocation) return Promise.reject(new Error("This browser does not support location access."));
+  return new Promise((resolve, reject) => {
+    navigator.geolocation.getCurrentPosition(
+      resolve,
+      () => reject(new Error("Location access failed. Check the browser permission and try again.")),
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 15000 },
+    );
+  });
+}
+
+function renderUserLocation(latitude: number, longitude: number, accuracy: number): void {
+  if (!userLocationLayer) return;
+  userLocationLayer.replaceChildren();
+  const { x, y } = mapPoint(latitude, longitude);
+  const marker = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  marker.classList.add("user-location-marker");
+  marker.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+  marker.setAttribute("role", "img");
+  marker.setAttribute("aria-label", `Your current location, accuracy about ${Math.round(accuracy)} metres`);
+  const accuracyRing = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  accuracyRing.classList.add("user-location-accuracy");
+  accuracyRing.setAttribute("r", String(Math.max(10, Math.min(44, accuracy * 0.4))));
+  const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  dot.classList.add("user-location-dot");
+  dot.setAttribute("r", "8");
+  marker.append(accuracyRing, dot);
+  userLocationLayer.append(marker);
+}
+
+async function locateUser(): Promise<GeolocationPosition> {
+  const position = await requestCurrentLocation();
+  currentUserLocation = {
+    latitude: position.coords.latitude,
+    longitude: position.coords.longitude,
+    accuracy: position.coords.accuracy,
+    timestamp: position.timestamp,
+  };
+  renderUserLocation(currentUserLocation.latitude, currentUserLocation.longitude, currentUserLocation.accuracy);
+  if (locationStatus) locationStatus.textContent = `Located · ±${Math.round(currentUserLocation.accuracy)} m`;
+  return position;
+}
+
+async function loadCampusMapImage(): Promise<void> {
+  if (!campusMapImage) return;
+  try {
+    const response = await fetch("./images/funaab-campus-roads.jpg.b64");
+    if (!response.ok) throw new Error("Campus road map image is unavailable.");
+    const imageData = (await response.text()).trim();
+    campusMapImage.src = `data:image/jpeg;base64,${imageData}`;
+  } catch {
+    campusMapImage.hidden = true;
+  }
 }
 
 function populateRouteSelectors(): void {
@@ -95,6 +162,7 @@ function populateRouteSelectors(): void {
 function updateRouteLink(): void {
   const destination = locations.find((location) => location.id === routeDestination.value);
   const origin = locations.find((location) => location.id === routeOrigin.value);
+  const startsAtCurrentLocation = routeOrigin.value === "current";
 
   if (!destination) {
     routeLink.disabled = true;
@@ -102,13 +170,13 @@ function updateRouteLink(): void {
     return;
   }
 
-  if (!origin) {
+  if (!startsAtCurrentLocation && !origin) {
     routeLink.disabled = true;
     routeStatus.textContent = "Choose a campus building as your starting point.";
     return;
   }
 
-  if (origin.id === destination.id) {
+  if (!startsAtCurrentLocation && origin?.id === destination.id) {
     routeLink.disabled = true;
     routeStatus.textContent = "Choose two different places for your route.";
     return;
@@ -160,21 +228,10 @@ function renderRoute(points: Array<[number, number]>): void {
   routeLayer.replaceChildren();
   if (points.length < 2 || !locations.length) return;
 
-  const latitudes = locations.map((location) => location.latitude);
-  const longitudes = locations.map((location) => location.longitude);
-  const minLat = Math.min(...latitudes);
-  const maxLat = Math.max(...latitudes);
-  const minLon = Math.min(...longitudes);
-  const maxLon = Math.max(...longitudes);
-  const eastScale = Math.cos((((minLat + maxLat) / 2) * Math.PI) / 180);
-  const routeEast = points.map((point) => (point[1] - minLon) * eastScale);
-  const eastRange = (maxLon - minLon) * eastScale || 1;
-  const latRange = maxLat - minLat || 1;
   const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
   line.classList.add("route-line");
-  line.setAttribute("points", points.map((point, index) => {
-    const x = 70 + (routeEast[index] / eastRange) * 860;
-    const y = 66 + (1 - (point[0] - minLat) / latRange) * 560;
+  line.setAttribute("points", points.map(([latitude, longitude]) => {
+    const { x, y } = mapPoint(latitude, longitude);
     return `${x.toFixed(1)},${y.toFixed(1)}`;
   }).join(" "));
   routeLayer.append(line);
@@ -183,6 +240,7 @@ function renderRoute(points: Array<[number, number]>): void {
 async function showWalkingRoute(): Promise<void> {
   const destination = locations.find((location) => location.id === routeDestination.value);
   const origin = locations.find((location) => location.id === routeOrigin.value);
+  const startsAtCurrentLocation = routeOrigin.value === "current";
   if (!destination) return;
 
   const requestId = ++routeRequest;
@@ -190,17 +248,22 @@ async function showWalkingRoute(): Promise<void> {
   routeResults.hidden = true;
   routeSteps.replaceChildren();
   routeLayer.replaceChildren();
-  routeStatus.textContent = "Finding a walkable route…";
+  routeStatus.textContent = startsAtCurrentLocation ? "Getting your location and finding a route…" : "Finding a walkable route…";
 
   try {
-    if (!origin) throw new Error("Choose a starting point.");
+    if (!startsAtCurrentLocation && !origin) throw new Error("Choose a starting point.");
+    if (startsAtCurrentLocation && (!currentUserLocation || Date.now() - currentUserLocation.timestamp > 30000)) await locateUser();
+    const start = startsAtCurrentLocation
+      ? currentUserLocation
+      : origin;
+    if (!start) throw new Error("Choose a starting point.");
 
     const response = await fetch("https://valhalla1.openstreetmap.de/route", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         locations: [
-          { lat: origin.latitude, lon: origin.longitude },
+          { lat: start.latitude, lon: start.longitude },
           { lat: destination.latitude, lon: destination.longitude },
         ],
         costing: "pedestrian",
@@ -276,29 +339,8 @@ function renderMarkers(): void {
   markerLayer.replaceChildren();
   if (!locations.length) return;
 
-  const latitudes = locations.map((location) => location.latitude);
-  const longitudes = locations.map((location) => location.longitude);
-  const minLat = Math.min(...latitudes);
-  const maxLat = Math.max(...latitudes);
-  const minLon = Math.min(...longitudes);
-  const meanLatitude = (minLat + maxLat) / 2;
-  const eastScale = Math.cos((meanLatitude * Math.PI) / 180);
-  const eastings = locations.map((location) => (location.longitude - minLon) * eastScale);
-  const northings = locations.map((location) => location.latitude - minLat);
-  const minEast = Math.min(...eastings);
-  const maxEast = Math.max(...eastings);
-  const minNorth = Math.min(...northings);
-  const maxNorth = Math.max(...northings);
-  const left = 70;
-  const top = 66;
-  const width = 860;
-  const height = 560;
-
   for (const location of locations) {
-    const east = (location.longitude - minLon) * eastScale;
-    const north = location.latitude - minLat;
-    const x = left + ((east - minEast) / (maxEast - minEast || 1)) * width;
-    const y = top + (1 - (north - minNorth) / (maxNorth - minNorth || 1)) * height;
+    const { x, y } = mapPoint(location.latitude, location.longitude);
     const active = selectedId === location.id;
     const marker = document.createElementNS("http://www.w3.org/2000/svg", "g");
     marker.classList.add("map-marker", location.category);
@@ -396,6 +438,19 @@ clearSelection.addEventListener("click", () => selectLocation(null));
 routeOrigin.addEventListener("change", clearDisplayedRoute);
 routeDestination.addEventListener("change", clearDisplayedRoute);
 routeLink.addEventListener("click", () => void showWalkingRoute());
+if (locateButton) {
+  locateButton.addEventListener("click", async () => {
+    locateButton.disabled = true;
+    if (locationStatus) locationStatus.textContent = "Locating…";
+    try {
+      await locateUser();
+    } catch (error) {
+      if (locationStatus) locationStatus.textContent = error instanceof Error ? error.message : "Could not get your location.";
+    } finally {
+      locateButton.disabled = false;
+    }
+  });
+}
 
 selectedPhotoImage.addEventListener("load", () => {
   selectedPhotoImage.hidden = false;
@@ -447,6 +502,7 @@ installButton.addEventListener("click", async () => {
 });
 
 async function startApp(): Promise<void> {
+  void loadCampusMapImage();
   try {
     const response = await fetch("./data/locations.json");
     if (!response.ok) throw new Error("Campus locations could not be loaded.");
