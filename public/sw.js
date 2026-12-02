@@ -1,4 +1,4 @@
-const CACHE_NAME = "funaab-campus-locator-v14";
+const CACHE_NAME = "funaab-campus-locator-v15";
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -7,10 +7,10 @@ const CORE_FILES = [
   "./images/images.png",
   "./images/funaab-app-icon-192.png",
   "./images/funaab-app-icon-512.png",
-  "./images/funaab-campus-roads.jpg.b64",
   "./assets/app.js",
   "./assets/index.css",
   "./data/locations.json",
+  "./data/campus-paths.json",
 ];
 
 self.addEventListener("install", (event) => {
