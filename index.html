@@ -56,6 +56,7 @@
             <label class="route-field" for="route-origin">
               <span>From</span>
               <select id="route-origin" aria-label="Starting point">
+                <option value="current">My current location</option>
                 <option value="">Choose a starting point</option>
               </select>
             </label>
@@ -68,12 +69,12 @@
           <button class="route-link" id="route-link" type="button" disabled>
             Show route on map <span aria-hidden="true">⌖</span>
           </button>
-            <p class="route-status" id="route-status" aria-live="polite">Choose a destination or select a building from the list.</p>
+            <p class="route-status" id="route-status" aria-live="polite">Choose a destination to get walking directions from your location or a campus building.</p>
           <div class="route-results" id="route-results" hidden>
             <p class="route-summary" id="route-summary"></p>
             <ol class="route-steps" id="route-steps"></ol>
           </div>
-          <p class="route-attribution">Walkable paths from OpenStreetMap; campus path coverage may vary.</p>
+          <p class="route-attribution">Your live location is sent to Valhalla only when you request a route. Walkable path coverage may vary.</p>
           </section>
 
           <section class="results-section" aria-labelledby="results-title">
@@ -102,18 +103,23 @@
               <h2>Campus map</h2>
               <p class="map-subtitle">Building positions from GPS coordinates · walking routes appear on this map</p>
             </div>
-            <div class="map-meta"><span class="map-meta-icon">⌖</span><span id="map-count">34 mapped places</span></div>
+            <div class="map-toolbar-actions">
+              <span class="map-meta"><span class="map-meta-icon">⌖</span><span id="map-count">34 mapped places</span></span>
+              <button class="locate-button" id="locate-button" type="button"><span aria-hidden="true">◎</span> My location</button>
+              <span class="location-status" id="location-status" aria-live="polite"></span>
+            </div>
           </div>
 
           <div class="map-frame">
             <div class="map-pan-viewport" role="region" aria-label="Scrollable campus coordinate map" tabindex="0">
               <div class="map-canvas">
-                <div class="map-grid" aria-hidden="true"></div>
+                <img class="campus-map-image" id="campus-map-image" alt="FUNAAB campus roads and paths" />
                 <div class="map-label map-label-north" aria-hidden="true"><span>N</span><i></i></div>
-                <svg class="coordinate-map" id="coordinate-map" viewBox="0 0 1000 700" role="img" aria-labelledby="map-title map-description">
+                <svg class="coordinate-map" id="coordinate-map" viewBox="0 0 1125 675" preserveAspectRatio="none" role="img" aria-labelledby="map-title map-description">
                   <title id="map-title">FUNAAB campus location map</title>
-                    <desc id="map-description">A coordinate plot of campus buildings. Select a marker to highlight a location and choose it as a destination.</desc>
+                    <desc id="map-description">Campus roads and paths from the supplied map image, with selectable building markers and walking route overlays.</desc>
                   <g id="map-route" aria-hidden="true"></g>
+                  <g id="map-user-location" aria-hidden="true"></g>
                   <g id="map-markers"></g>
                 </svg>
               </div>
