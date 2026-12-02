@@ -56,7 +56,7 @@
             <label class="route-field" for="route-origin">
               <span>From</span>
               <select id="route-origin" aria-label="Starting point">
-                <option value="current">My current location</option>
+                <option value="">Choose a starting point</option>
               </select>
             </label>
             <label class="route-field" for="route-destination">
@@ -66,7 +66,7 @@
               </select>
             </label>
           <button class="route-link" id="route-link" type="button" disabled>
-            Show walking route <span aria-hidden="true">↗</span>
+            Show route on map <span aria-hidden="true">⌖</span>
           </button>
             <p class="route-status" id="route-status" aria-live="polite">Choose a destination or select a building from the list.</p>
           <div class="route-results" id="route-results" hidden>
@@ -91,7 +91,7 @@
 
           <div class="sidebar-footnote">
             <span class="footnote-icon" aria-hidden="true">i</span>
-            <p>Choose a starting point and destination above to open walking directions.</p>
+            <p>Choose two campus locations to show the walking route and steps here.</p>
           </div>
         </aside>
 
@@ -100,7 +100,7 @@
             <div>
               <p class="eyebrow">FUNAAB • ABEOKUTA</p>
               <h2>Campus map</h2>
-              <p class="map-subtitle">Building positions from GPS coordinates · use walking directions to plan a route</p>
+              <p class="map-subtitle">Building positions from GPS coordinates · walking routes appear on this map</p>
             </div>
             <div class="map-meta"><span class="map-meta-icon">⌖</span><span id="map-count">34 mapped places</span></div>
           </div>
@@ -126,7 +126,7 @@
               <span><i class="legend-dot building"></i>Other buildings</span>
               <span><i class="legend-dot route"></i>Walking route</span>
             </div>
-            <div class="map-caption-note">COORDINATE VIEW · ROADS NOT MAPPED YET</div>
+            <div class="map-caption-note">COORDINATE VIEW · ROUTE HIGHLIGHTED HERE</div>
           </div>
 
           <article class="selected-card" id="selected-card" aria-live="polite">
