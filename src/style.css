@@ -113,7 +113,7 @@ h1 { margin-bottom: 11px; font: 800 27px/1.2 Manrope,"Segoe UI",sans-serif; lett
 .map-frame { position: relative; min-height: 280px; flex: 1; overflow: hidden; border: 1px solid #e3ebe3; border-radius: 14px; background: #f2f7f1; }
 .map-pan-viewport { position: absolute; inset: 0; overflow: hidden; }
 .map-canvas { position: absolute; inset: 0; }
-.campus-map-image { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; object-fit: fill; }
+.map-grid { position: absolute; inset: 0; opacity: .56; background-image: linear-gradient(#dfe9df 1px,transparent 1px),linear-gradient(90deg,#dfe9df 1px,transparent 1px); background-size: 52px 52px; mask-image: linear-gradient(135deg,black,transparent 92%); }
 .coordinate-map { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .map-pan-hint { display: none; }
 .map-label-north { position: absolute; z-index: 2; top: 20px; right: 22px; display: grid; justify-items: center; gap: 5px; color: #506d58; font-size: 9px; font-weight: 800; }
@@ -128,6 +128,8 @@ h1 { margin-bottom: 11px; font: 800 27px/1.2 Manrope,"Segoe UI",sans-serif; lett
 .map-marker:focus .marker-halo { stroke: #17261d; stroke-width: 3; }
 .map-marker.active .marker-halo { fill: currentColor; stroke: white; stroke-width: 3; }
 .map-marker.active .marker-core { fill: #fff; }
+.campus-road { fill: none; stroke: #9eafb2; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; opacity: .82; }
+.campus-road.walkway { stroke: #849da0; stroke-width: 4; stroke-dasharray: 7 6; opacity: .8; }
 .user-location-accuracy { fill: #267be32b; stroke: #267be38c; stroke-width: 2; }
 .user-location-dot { fill: #1769d2; stroke: #fff; stroke-width: 3; filter: drop-shadow(0 2px 4px #102a4966); }
 .route-line { fill: none; stroke: #1769d2; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 3px #fff); }
@@ -139,6 +141,8 @@ h1 { margin-bottom: 11px; font: 800 27px/1.2 Manrope,"Segoe UI",sans-serif; lett
 .legend-dot.laboratory { background: var(--lab); }
 .legend-dot.library { background: var(--library); }
 .legend-dot.route { background: #1769d2; }
+.legend-line { width: 15px; height: 4px; border-radius: 3px; background: #9eafb2; }
+.legend-line.walkway { height: 0; border-top: 2px dashed #849da0; background: transparent; }
 .map-caption-note { position: absolute; z-index: 2; right: 14px; bottom: 16px; padding: 6px 8px; border: 1px solid #e1e9e0; border-radius: 6px; background: #ffffffed; color: #77867a; font-size: 7px; font-weight: 700; letter-spacing: .08em; }
 .selected-card { min-height: 122px; margin-top: 16px; padding: 12px; display: flex; align-items: center; gap: 14px; border: 1px solid #e8ede8; border-radius: 12px; background: #fcfdfb; }
 .selected-photo { position: relative; width: 138px; min-width: 138px; height: 96px; display: grid; place-items: center; overflow: hidden; border: 1px solid #e5ebe5; border-radius: 9px; background: linear-gradient(145deg,#eef4ed,#e3ece3); color: #8ca391; }
