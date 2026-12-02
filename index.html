@@ -74,7 +74,7 @@
             <p class="route-summary" id="route-summary"></p>
             <ol class="route-steps" id="route-steps"></ol>
           </div>
-          <p class="route-attribution">Your live location is sent to Valhalla only when you request a route. Walkable path coverage may vary.</p>
+          <p class="route-attribution">Roads are traced from the map you provided. Your live location is sent to Valhalla only when you request a route.</p>
           </section>
 
           <section class="results-section" aria-labelledby="results-title">
@@ -113,11 +113,12 @@
           <div class="map-frame">
             <div class="map-pan-viewport" role="region" aria-label="Scrollable campus coordinate map" tabindex="0">
               <div class="map-canvas">
-                <img class="campus-map-image" id="campus-map-image" alt="FUNAAB campus roads and paths" />
+                <div class="map-grid" aria-hidden="true"></div>
                 <div class="map-label map-label-north" aria-hidden="true"><span>N</span><i></i></div>
                 <svg class="coordinate-map" id="coordinate-map" viewBox="0 0 1125 675" preserveAspectRatio="none" role="img" aria-labelledby="map-title map-description">
                   <title id="map-title">FUNAAB campus location map</title>
-                    <desc id="map-description">Campus roads and paths from the supplied map image, with selectable building markers and walking route overlays.</desc>
+                  <desc id="map-description">A coordinate map of campus locations with campus roads traced from the supplied reference map and walking route overlays.</desc>
+                  <g id="map-roads" aria-hidden="true"></g>
                   <g id="map-route" aria-hidden="true"></g>
                   <g id="map-user-location" aria-hidden="true"></g>
                   <g id="map-markers"></g>
@@ -130,9 +131,11 @@
               <span><i class="legend-dot laboratory"></i>Laboratories</span>
               <span><i class="legend-dot library"></i>Library</span>
               <span><i class="legend-dot building"></i>Other buildings</span>
+              <span><i class="legend-line campus"></i>Campus roads</span>
+              <span><i class="legend-line walkway"></i>Walkways</span>
               <span><i class="legend-dot route"></i>Walking route</span>
             </div>
-            <div class="map-caption-note">COORDINATE VIEW · ROUTE HIGHLIGHTED HERE</div>
+            <div class="map-caption-note">COORDINATE VIEW · TRACED CAMPUS PATHS</div>
           </div>
 
           <article class="selected-card" id="selected-card" aria-live="polite">
