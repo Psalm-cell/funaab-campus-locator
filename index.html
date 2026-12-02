@@ -65,10 +65,15 @@
                 <option value="">Choose a destination</option>
               </select>
             </label>
-            <a class="route-link" id="route-link" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">
-              Open walking route <span aria-hidden="true">↗</span>
-            </a>
+          <button class="route-link" id="route-link" type="button" disabled>
+            Show walking route <span aria-hidden="true">↗</span>
+          </button>
             <p class="route-status" id="route-status" aria-live="polite">Choose a destination or select a building from the list.</p>
+          <div class="route-results" id="route-results" hidden>
+            <p class="route-summary" id="route-summary"></p>
+            <ol class="route-steps" id="route-steps"></ol>
+          </div>
+          <p class="route-attribution">Walkable paths from OpenStreetMap; campus path coverage may vary.</p>
           </section>
 
           <section class="results-section" aria-labelledby="results-title">
@@ -108,6 +113,7 @@
                 <svg class="coordinate-map" id="coordinate-map" viewBox="0 0 1000 700" role="img" aria-labelledby="map-title map-description">
                   <title id="map-title">FUNAAB campus location map</title>
                     <desc id="map-description">A coordinate plot of campus buildings. Select a marker to highlight a location and choose it as a destination.</desc>
+                  <g id="map-route" aria-hidden="true"></g>
                   <g id="map-markers"></g>
                 </svg>
               </div>
@@ -118,6 +124,7 @@
               <span><i class="legend-dot laboratory"></i>Laboratories</span>
               <span><i class="legend-dot library"></i>Library</span>
               <span><i class="legend-dot building"></i>Other buildings</span>
+              <span><i class="legend-dot route"></i>Walking route</span>
             </div>
             <div class="map-caption-note">COORDINATE VIEW · ROADS NOT MAPPED YET</div>
           </div>
