@@ -44,14 +44,27 @@ const connectionLabel = document.querySelector<HTMLSpanElement>("#connection-lab
 const installButton = document.querySelector<HTMLButtonElement>("#install-button")!;
 const routeOrigin = document.querySelector<HTMLSelectElement>("#route-origin")!;
 const routeDestination = document.querySelector<HTMLSelectElement>("#route-destination")!;
-const routeLink = document.querySelector<HTMLAnchorElement>("#route-link")!;
+const routeLink = document.querySelector<HTMLButtonElement>("#route-link")!;
 const routeStatus = document.querySelector<HTMLParagraphElement>("#route-status")!;
+const routeResults = document.querySelector<HTMLDivElement>("#route-results")!;
+const routeSummary = document.querySelector<HTMLParagraphElement>("#route-summary")!;
+const routeSteps = document.querySelector<HTMLOListElement>("#route-steps")!;
+const routeLayer = document.querySelector<SVGGElement>("#map-route")!;
+
+interface WalkingRouteResponse {
+  trip?: {
+    summary: { length: number; time: number };
+    legs: Array<{ shape: string; maneuvers: Array<{ instruction: string; length: number }> }>;
+  };
+  error?: string;
+}
 
 let locations: CampusLocation[] = [];
 let activeFilter = "all";
 let activeQuery = "";
 let selectedId: string | null = null;
 let installPrompt: InstallPromptEvent | null = null;
+let routeRequest = 0;
 
 function normalize(value: string): string {
   return value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().trim();
@@ -82,41 +95,145 @@ function populateRouteSelectors(): void {
 function updateRouteLink(): void {
   const destination = locations.find((location) => location.id === routeDestination.value);
   const origin = locations.find((location) => location.id === routeOrigin.value);
-  const isCurrentLocation = routeOrigin.value === "current";
 
   if (!destination) {
-    routeLink.removeAttribute("href");
-    routeLink.setAttribute("aria-disabled", "true");
-    routeLink.tabIndex = -1;
-    routeStatus.textContent = "Choose a destination or select a building from the list.";
+    routeLink.disabled = true;
+    routeStatus.textContent = "Choose a starting point and destination.";
     return;
   }
 
-  if (!isCurrentLocation && !origin) {
-    routeLink.removeAttribute("href");
-    routeLink.setAttribute("aria-disabled", "true");
-    routeLink.tabIndex = -1;
-    routeStatus.textContent = "Choose a starting point.";
+  if (!origin) {
+    routeLink.disabled = true;
+    routeStatus.textContent = "Choose a campus building as your starting point.";
     return;
   }
 
-  if (!isCurrentLocation && origin?.id === destination.id) {
-    routeLink.removeAttribute("href");
-    routeLink.setAttribute("aria-disabled", "true");
-    routeLink.tabIndex = -1;
+  if (origin.id === destination.id) {
+    routeLink.disabled = true;
     routeStatus.textContent = "Choose two different places for your route.";
     return;
   }
 
-  const url = new URL("https://www.google.com/maps/dir/");
-  url.searchParams.set("api", "1");
-  if (origin) url.searchParams.set("origin", `${origin.latitude},${origin.longitude}`);
-  url.searchParams.set("destination", `${destination.latitude},${destination.longitude}`);
-  url.searchParams.set("travelmode", "walking");
-  routeLink.href = url.toString();
-  routeLink.setAttribute("aria-disabled", "false");
-  routeLink.tabIndex = 0;
-  routeStatus.textContent = `Walking route to ${destination.name} will open in Google Maps.`;
+  routeLink.disabled = false;
+  if (routeResults.hidden) routeStatus.textContent = `Show walking directions to ${destination.name} on this map.`;
+}
+
+function clearDisplayedRoute(): void {
+  routeRequest += 1;
+  routeResults.hidden = true;
+  routeLayer.replaceChildren();
+  updateRouteLink();
+}
+
+function decodePolyline6(encoded: string): Array<[number, number]> {
+  const points: Array<[number, number]> = [];
+  let index = 0;
+  let latitude = 0;
+  let longitude = 0;
+
+  while (index < encoded.length) {
+    const deltas: number[] = [];
+    for (let coordinate = 0; coordinate < 2; coordinate += 1) {
+      let result = 0;
+      let shift = 0;
+      let byte: number;
+      do {
+        byte = encoded.charCodeAt(index++) - 63;
+        result |= (byte & 0x1f) << shift;
+        shift += 5;
+      } while (byte >= 0x20 && index < encoded.length);
+      deltas.push((result & 1) ? ~(result >> 1) : result >> 1);
+    }
+    latitude += deltas[0];
+    longitude += deltas[1];
+    points.push([latitude / 1e6, longitude / 1e6]);
+  }
+  return points;
+}
+
+function formatWalkingTime(seconds: number): string {
+  const minutes = Math.max(1, Math.round(seconds / 60));
+  return minutes < 60 ? `${minutes} min walk` : `${Math.floor(minutes / 60)} hr ${minutes % 60} min walk`;
+}
+
+function renderRoute(points: Array<[number, number]>): void {
+  routeLayer.replaceChildren();
+  if (points.length < 2 || !locations.length) return;
+
+  const latitudes = locations.map((location) => location.latitude);
+  const longitudes = locations.map((location) => location.longitude);
+  const minLat = Math.min(...latitudes);
+  const maxLat = Math.max(...latitudes);
+  const minLon = Math.min(...longitudes);
+  const maxLon = Math.max(...longitudes);
+  const eastScale = Math.cos((((minLat + maxLat) / 2) * Math.PI) / 180);
+  const routeEast = points.map((point) => (point[1] - minLon) * eastScale);
+  const eastRange = (maxLon - minLon) * eastScale || 1;
+  const latRange = maxLat - minLat || 1;
+  const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+  line.classList.add("route-line");
+  line.setAttribute("points", points.map((point, index) => {
+    const x = 70 + (routeEast[index] / eastRange) * 860;
+    const y = 66 + (1 - (point[0] - minLat) / latRange) * 560;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(" "));
+  routeLayer.append(line);
+}
+
+async function showWalkingRoute(): Promise<void> {
+  const destination = locations.find((location) => location.id === routeDestination.value);
+  const origin = locations.find((location) => location.id === routeOrigin.value);
+  if (!destination) return;
+
+  const requestId = ++routeRequest;
+  routeLink.disabled = true;
+  routeResults.hidden = true;
+  routeSteps.replaceChildren();
+  routeLayer.replaceChildren();
+  routeStatus.textContent = "Finding a walkable route…";
+
+  try {
+    if (!origin) throw new Error("Choose a starting point.");
+
+    const response = await fetch("https://valhalla1.openstreetmap.de/route", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        locations: [
+          { lat: origin.latitude, lon: origin.longitude },
+          { lat: destination.latitude, lon: destination.longitude },
+        ],
+        costing: "pedestrian",
+        units: "kilometers",
+        language: "en-US",
+      }),
+    });
+    const data = (await response.json()) as WalkingRouteResponse;
+    if (!response.ok || !data.trip?.legs?.length) throw new Error(data.error ?? "No walkable path was found between those locations.");
+    if (requestId !== routeRequest) return;
+
+    const leg = data.trip.legs[0];
+    renderRoute(decodePolyline6(leg.shape));
+    const distance = data.trip.summary.length < 1
+      ? `${Math.round(data.trip.summary.length * 1000)} m`
+      : `${data.trip.summary.length.toFixed(1)} km`;
+    routeSummary.textContent = `${distance} · ${formatWalkingTime(data.trip.summary.time)}`;
+    const instructions = leg.maneuvers.map((maneuver) => maneuver.instruction).filter(Boolean);
+    for (const instruction of instructions) {
+      const item = document.createElement("li");
+      item.textContent = instruction;
+      routeSteps.append(item);
+    }
+    routeResults.hidden = false;
+    routeStatus.textContent = `Walking route to ${destination.name} is shown on the map.`;
+  } catch (error) {
+    if (requestId !== routeRequest) return;
+    routeStatus.textContent = error instanceof Error
+      ? error.message
+      : "Could not load walking directions. Check your connection and try again.";
+  } finally {
+    if (requestId === routeRequest) routeLink.disabled = false;
+  }
 }
 
 function renderResults(): void {
@@ -234,6 +351,7 @@ function selectLocation(id: string | null): void {
     selectedPhotoStatus.hidden = false;
     selectedPhotoImage.src = selected.photo ?? `./images/${selected.id}.jpg`;
     routeDestination.value = selected.id;
+    clearDisplayedRoute();
     updateRouteLink();
     selectedIcon.textContent = iconFor(selected.category);
     selectedIcon.className = `selected-icon ${selected.category}`;
@@ -275,8 +393,9 @@ document.querySelector<HTMLDivElement>("#filters")!.addEventListener("click", (e
 
 clearSelection.addEventListener("click", () => selectLocation(null));
 
-routeOrigin.addEventListener("change", updateRouteLink);
-routeDestination.addEventListener("change", updateRouteLink);
+routeOrigin.addEventListener("change", clearDisplayedRoute);
+routeDestination.addEventListener("change", clearDisplayedRoute);
+routeLink.addEventListener("click", () => void showWalkingRoute());
 
 selectedPhotoImage.addEventListener("load", () => {
   selectedPhotoImage.hidden = false;
