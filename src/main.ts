@@ -42,6 +42,10 @@ const selectedPhotoStatus = document.querySelector<HTMLSpanElement>("#selected-p
 const clearSelection = document.querySelector<HTMLButtonElement>("#clear-selection")!;
 const connectionLabel = document.querySelector<HTMLSpanElement>("#connection-label")!;
 const installButton = document.querySelector<HTMLButtonElement>("#install-button")!;
+const routeOrigin = document.querySelector<HTMLSelectElement>("#route-origin")!;
+const routeDestination = document.querySelector<HTMLSelectElement>("#route-destination")!;
+const routeLink = document.querySelector<HTMLAnchorElement>("#route-link")!;
+const routeStatus = document.querySelector<HTMLParagraphElement>("#route-status")!;
 
 let locations: CampusLocation[] = [];
 let activeFilter = "all";
@@ -61,6 +65,58 @@ function matches(location: CampusLocation): boolean {
 
 function iconFor(category: CampusLocation["category"]): string {
   return category === "lecture" ? "▤" : category === "laboratory" ? "⌬" : category === "library" ? "▥" : "⌖";
+}
+
+function populateRouteSelectors(): void {
+  const originOptions = locations.map((location) => {
+    const option = document.createElement("option");
+    option.value = location.id;
+    option.textContent = location.name;
+    return option;
+  });
+  const destinationOptions = originOptions.map((option) => option.cloneNode(true) as HTMLOptionElement);
+  routeOrigin.append(...originOptions);
+  routeDestination.append(...destinationOptions);
+}
+
+function updateRouteLink(): void {
+  const destination = locations.find((location) => location.id === routeDestination.value);
+  const origin = locations.find((location) => location.id === routeOrigin.value);
+  const isCurrentLocation = routeOrigin.value === "current";
+
+  if (!destination) {
+    routeLink.removeAttribute("href");
+    routeLink.setAttribute("aria-disabled", "true");
+    routeLink.tabIndex = -1;
+    routeStatus.textContent = "Choose a destination or select a building from the list.";
+    return;
+  }
+
+  if (!isCurrentLocation && !origin) {
+    routeLink.removeAttribute("href");
+    routeLink.setAttribute("aria-disabled", "true");
+    routeLink.tabIndex = -1;
+    routeStatus.textContent = "Choose a starting point.";
+    return;
+  }
+
+  if (!isCurrentLocation && origin?.id === destination.id) {
+    routeLink.removeAttribute("href");
+    routeLink.setAttribute("aria-disabled", "true");
+    routeLink.tabIndex = -1;
+    routeStatus.textContent = "Choose two different places for your route.";
+    return;
+  }
+
+  const url = new URL("https://www.google.com/maps/dir/");
+  url.searchParams.set("api", "1");
+  if (origin) url.searchParams.set("origin", `${origin.latitude},${origin.longitude}`);
+  url.searchParams.set("destination", `${destination.latitude},${destination.longitude}`);
+  url.searchParams.set("travelmode", "walking");
+  routeLink.href = url.toString();
+  routeLink.setAttribute("aria-disabled", "false");
+  routeLink.tabIndex = 0;
+  routeStatus.textContent = `Walking route to ${destination.name} will open in Google Maps.`;
 }
 
 function renderResults(): void {
@@ -177,6 +233,8 @@ function selectLocation(id: string | null): void {
     selectedPhotoStatus.textContent = "PHOTO COMING SOON";
     selectedPhotoStatus.hidden = false;
     selectedPhotoImage.src = selected.photo ?? `./images/${selected.id}.jpg`;
+    routeDestination.value = selected.id;
+    updateRouteLink();
     selectedIcon.textContent = iconFor(selected.category);
     selectedIcon.className = `selected-icon ${selected.category}`;
     clearSelection.hidden = false;
@@ -216,6 +274,9 @@ document.querySelector<HTMLDivElement>("#filters")!.addEventListener("click", (e
 });
 
 clearSelection.addEventListener("click", () => selectLocation(null));
+
+routeOrigin.addEventListener("change", updateRouteLink);
+routeDestination.addEventListener("change", updateRouteLink);
 
 selectedPhotoImage.addEventListener("load", () => {
   selectedPhotoImage.hidden = false;
@@ -271,6 +332,8 @@ async function startApp(): Promise<void> {
     const response = await fetch("./data/locations.json");
     if (!response.ok) throw new Error("Campus locations could not be loaded.");
     locations = (await response.json()) as CampusLocation[];
+    populateRouteSelectors();
+    updateRouteLink();
     allCount.textContent = String(locations.length);
     const mapCount = document.querySelector<HTMLSpanElement>("#map-count");
     if (mapCount) mapCount.textContent = `${locations.length} mapped places`;
@@ -296,3 +359,4 @@ async function startApp(): Promise<void> {
 }
 
 void startApp();
+
