@@ -49,8 +49,8 @@ const routeStatus = document.querySelector<HTMLParagraphElement>("#route-status"
 const routeResults = document.querySelector<HTMLDivElement>("#route-results")!;
 const routeSummary = document.querySelector<HTMLParagraphElement>("#route-summary")!;
 const routeSteps = document.querySelector<HTMLOListElement>("#route-steps")!;
+const roadsLayer = document.querySelector<SVGGElement>("#map-roads");
 const routeLayer = document.querySelector<SVGGElement>("#map-route")!;
-const campusMapImage = document.querySelector<HTMLImageElement>("#campus-map-image");
 const userLocationLayer = document.querySelector<SVGGElement>("#map-user-location");
 const locateButton = document.querySelector<HTMLButtonElement>("#locate-button");
 const locationStatus = document.querySelector<HTMLSpanElement>("#location-status");
@@ -61,6 +61,10 @@ interface WalkingRouteResponse {
     legs: Array<{ shape: string; maneuvers: Array<{ instruction: string; length: number }> }>;
   };
   error?: string;
+}
+
+interface CampusPathData {
+  paths: Array<{ name: string; type: "road" | "walkway"; points: Array<[number, number]> }>;
 }
 
 let locations: CampusLocation[] = [];
@@ -135,15 +139,22 @@ async function locateUser(): Promise<GeolocationPosition> {
   return position;
 }
 
-async function loadCampusMapImage(): Promise<void> {
-  if (!campusMapImage) return;
+async function renderCampusRoads(): Promise<void> {
+  if (!roadsLayer) return;
   try {
-    const response = await fetch("./images/funaab-campus-roads.jpg.b64");
-    if (!response.ok) throw new Error("Campus road map image is unavailable.");
-    const imageData = (await response.text()).trim();
-    campusMapImage.src = `data:image/jpeg;base64,${imageData}`;
+    const response = await fetch("./data/campus-paths.json");
+    if (!response.ok) throw new Error("Campus paths could not be loaded.");
+    const data = (await response.json()) as CampusPathData;
+    roadsLayer.replaceChildren();
+    for (const path of data.paths) {
+      const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+      line.classList.add("campus-road", path.type);
+      line.setAttribute("points", path.points.map(([x, y]) => `${x},${y}`).join(" "));
+      line.setAttribute("aria-label", path.name);
+      roadsLayer.append(line);
+    }
   } catch {
-    campusMapImage.hidden = true;
+    roadsLayer.replaceChildren();
   }
 }
 
@@ -502,7 +513,7 @@ installButton.addEventListener("click", async () => {
 });
 
 async function startApp(): Promise<void> {
-  void loadCampusMapImage();
+  void renderCampusRoads();
   try {
     const response = await fetch("./data/locations.json");
     if (!response.ok) throw new Error("Campus locations could not be loaded.");
