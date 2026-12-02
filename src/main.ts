@@ -30,6 +30,12 @@ const emptyState = document.querySelector<HTMLDivElement>("#empty-state")!;
 const resultCount = document.querySelector<HTMLSpanElement>("#result-count")!;
 const allCount = document.querySelector<HTMLSpanElement>("#all-count")!;
 const markerLayer = document.querySelector<SVGGElement>("#map-markers")!;
+const mapPopover = document.querySelector<HTMLElement>("#map-popover")!;
+const mapPopoverCategory = document.querySelector<HTMLSpanElement>("#map-popover-category")!;
+const mapPopoverName = document.querySelector<HTMLElement>("#map-popover-name")!;
+const mapPopoverBuilding = document.querySelector<HTMLSpanElement>("#map-popover-building")!;
+const mapPopoverCoordinates = document.querySelector<HTMLSpanElement>("#map-popover-coordinates")!;
+const mapCanvas = document.querySelector<HTMLDivElement>(".map-canvas")!;
 const selectedCategory = document.querySelector<HTMLParagraphElement>("#selected-category")!;
 const selectedName = document.querySelector<HTMLHeadingElement>("#selected-name")!;
 const selectedAddress = document.querySelector<HTMLParagraphElement>("#selected-address")!;
@@ -51,7 +57,6 @@ const routeSummary = document.querySelector<HTMLParagraphElement>("#route-summar
 const routeSteps = document.querySelector<HTMLOListElement>("#route-steps")!;
 const roadsLayer = document.querySelector<SVGGElement>("#map-roads");
 const routeLayer = document.querySelector<SVGGElement>("#map-route")!;
-const popupLayer = document.querySelector<SVGGElement>("#map-popup-layer")!;
 const userLocationLayer = document.querySelector<SVGGElement>("#map-user-location");
 const locateButton = document.querySelector<HTMLButtonElement>("#locate-button");
 const locationStatus = document.querySelector<HTMLSpanElement>("#location-status");
@@ -357,8 +362,10 @@ function renderResults(): void {
 
 function renderMarkers(): void {
   markerLayer.replaceChildren();
-  popupLayer.replaceChildren();
-  if (!locations.length) return;
+  if (!locations.length) {
+    mapPopover.hidden = true;
+    return;
+  }
 
   for (const location of locations) {
     const { x, y } = mapPoint(location.latitude, location.longitude);
@@ -399,55 +406,29 @@ function renderMarkers(): void {
 
   const selected = locations.find((location) => location.id === selectedId);
   if (selected) renderSelectedLocationPopup(selected);
+  else mapPopover.hidden = true;
 }
 
 function renderSelectedLocationPopup(location: CampusLocation): void {
-  const mapWidth = 1125;
-  const mapHeight = 675;
-  const width = 278;
-  const height = 104;
-  const offset = 20;
   const point = mapPoint(location.latitude, location.longitude);
-  const onLeftSide = point.x + offset + width > mapWidth - 12;
-  const x = onLeftSide ? point.x - width - offset : point.x + offset;
-  const y = Math.min(mapHeight - height - 12, Math.max(12, point.y > height + 32 ? point.y - height - offset : point.y + offset));
-  const pointerY = Math.max(18, Math.min(height - 18, point.y - y));
-  const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
-  group.classList.add("map-popup-card");
-  group.setAttribute("role", "status");
-  group.setAttribute("aria-live", "polite");
-  group.setAttribute("aria-label", `${location.name}. ${labels[location.category]}. ${location.buildingName}.`);
+  const canvasWidth = mapCanvas.clientWidth;
+  const canvasHeight = mapCanvas.clientHeight;
+  const popupWidth = Math.min(270, canvasWidth - 24);
+  const popupHeight = 112;
+  const pinX = (point.x / 1125) * canvasWidth;
+  const pinY = (point.y / 675) * canvasHeight;
+  const placeLeft = pinX + popupWidth + 28 > canvasWidth;
+  const left = Math.max(12, Math.min(canvasWidth - popupWidth - 12, placeLeft ? pinX - popupWidth - 20 : pinX + 20));
+  const top = Math.max(12, Math.min(canvasHeight - popupHeight - 12, pinY > popupHeight + 24 ? pinY - popupHeight - 18 : pinY + 22));
 
-  const background = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-  background.classList.add("map-popup-background");
-  background.setAttribute("x", String(x));
-  background.setAttribute("y", String(y));
-  background.setAttribute("width", String(width));
-  background.setAttribute("height", String(height));
-  background.setAttribute("rx", "14");
-
-  const pointer = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  pointer.classList.add("map-popup-pointer");
-  const edgeX = onLeftSide ? x + width : x;
-  const tipX = onLeftSide ? edgeX + 12 : edgeX - 12;
-  pointer.setAttribute("d", `M ${edgeX} ${y + pointerY - 9} L ${tipX} ${point.y} L ${edgeX} ${y + pointerY + 9} Z`);
-
-  const addText = (className: string, value: string, textX: number, textY: number): void => {
-    const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
-    text.classList.add(className);
-    text.setAttribute("x", String(textX));
-    text.setAttribute("y", String(textY));
-    text.textContent = value;
-    group.append(text);
-  };
-
-  group.append(background, pointer);
-  addText("map-popup-category", labels[location.category].toLocaleUpperCase(), x + 15, y + 22);
-  addText("map-popup-name", location.name, x + 15, y + 46);
-  const building = location.buildingName.length > 34 ? `${location.buildingName.slice(0, 32)}…` : location.buildingName;
-  addText("map-popup-detail", building, x + 15, y + 68);
-  addText("map-popup-coordinate", `${location.latitude.toFixed(5)}° N, ${location.longitude.toFixed(5)}° E`, x + 15, y + 89);
-  popupLayer.append(group);
+  mapPopoverCategory.textContent = labels[location.category].toLocaleUpperCase();
+  mapPopoverName.textContent = location.name;
+  mapPopoverBuilding.textContent = location.buildingName;
+  mapPopoverCoordinates.textContent = `${location.latitude.toFixed(5)}° N, ${location.longitude.toFixed(5)}° E`;
+  mapPopover.dataset.side = placeLeft ? "right" : "left";
+  mapPopover.style.left = `${left}px`;
+  mapPopover.style.top = `${top}px`;
+  mapPopover.hidden = false;
 }
 
 function selectLocation(id: string | null): void {
